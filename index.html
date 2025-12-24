@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Christmas Countdown</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Cinzel', serif;
+    background: radial-gradient(circle at center, #4a0000 0%, #1a0000 70%, #0a0000 100%);
+    color: #f5eaea;
+}
+
+/* Center content */
+.container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 2;
+}
+
+/* Glow text */
+.glow {
+    text-shadow:
+        0 0 6px rgba(255, 200, 200, 0.6),
+        0 0 12px rgba(255, 100, 100, 0.4),
+        0 0 20px rgba(255, 60, 60, 0.3);
+}
+
+.top-text {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.timer {
+    font-size: 64px;
+    letter-spacing: 3px;
+}
+
+.timer span {
+    font-size: 28px;
+    margin: 0 6px;
+}
+
+.bottom-text {
+    margin-top: 20px;
+    font-size: 38px;
+}
+
+.site {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: 0.8;
+    border-radius: 50%;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div>
+        <div class="top-text glow">There are only</div>
+
+        <div class="timer glow">
+            <span id="days">000</span><span>days</span>
+            <span id="hours">00</span><span>hours</span>
+            <span id="mins">00</span><span>mins</span>
+            <span id="secs">00</span><span>secs</span>
+        </div>
+
+        <div class="bottom-text glow">until Christmas!</div>
+        <div class="site">www.xmasclock.com</div>
+    </div>
+</div>
+
+<script>
+// ===== TARGET TIME =====
+// Next 12:00 (midnight)
+function getTargetTime() {
+    const now = new Date();
+    const target = new Date();
+    target.setHours(24, 0, 0, 0);
+    return target;
+}
+
+let targetTime = getTargetTime();
+
+function updateCountdown() {
+    const now = new Date();
+    let diff = targetTime - now;
+
+    if (diff <= 0) {
+        targetTime = getTargetTime();
+        diff = targetTime - now;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").textContent = String(days).padStart(3, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("mins").textContent = String(mins).padStart(2, "0");
+    document.getElementById("secs").textContent = String(secs).padStart(2, "0");
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ===== STARS =====
+for (let i = 0; i < 120; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDuration = (10 + Math.random() * 30) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
